@@ -1,0 +1,5 @@
+,Precision@10,Recall@10,NDCG@10,Coverage,Time(s)
+Popularity (baseline),0.1339,0.1244,0.1793,0.0303,0.0
+Item-based CF,0.2161,0.2309,0.3005,0.1141,0.0343
+k-means clustering,0.2122,0.2241,0.2959,0.1225,0.2644
+Apriori rules,0.1787,0.1642,0.2392,0.047,0.0907

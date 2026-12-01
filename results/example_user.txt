@@ -1,0 +1,6 @@
+user 17: train ratings=22, relevant test movies=2
+liked in train: Swingers (1996); Willy Wonka and the Chocolate Factory (1971); Toy Story (1995); Liar Liar (1997); City of Lost Children, The (1995)
+Popularity (baseline): Star Wars (1977); Return of the Jedi (1983); Godfather, The (1972); Silence of the Lambs, The (1991); Raiders of the Lost Ark (1981)
+Item-based CF: Star Wars (1977); Return of the Jedi (1983); Independence Day (ID4) (1996); Silence of the Lambs, The (1991); Mission: Impossible (1996)
+k-means clustering: [HIT] Leaving Las Vegas (1995); Star Wars (1977); Birdcage, The (1996); Contact (1997); People vs. Larry Flynt, The (1996)
+Apriori rules: Star Wars (1977); Return of the Jedi (1983); Silence of the Lambs, The (1991); Contact (1997); Godfather, The (1972)
