@@ -40,11 +40,31 @@ pip install -r requirements.txt
 python run_experiment.py
 ```
 모든 표(`results/`)와 그림(`figures/`)이 재생성됨. Random seed = 42 (split), 43 (validation split), k-means `random_state=42`.
+첫 실행은 데이터 다운로드 포함 약 1분, 이후 약 5초. 정확도 수치는 매번 동일하며, `metrics.csv`의 `Time(s)` 열만 실행 환경에 따라 달라짐.
 
-## Preprocessing / experiment settings
-- 평점 4 이상 = 선호(relevant). 사용자별로 평점 20%를 test, 나머지 train의 20%를 validation으로 분리.
-- k-means의 k ∈ {5,10,20,30,50}, Apriori min_support ∈ {0.05,0.08,0.10,0.15,0.20}를 validation Precision@10으로 선택 (test 미사용).
-- 평가: Precision@10, Recall@10, NDCG@10, catalog coverage, 사용자 활동량별 Precision@10.
+| 보고서 | 생성 파일 |
+|---|---|
+| 표 1, 그림 1 (데이터 통계, 평점 분포) | `results/summary.json` (`data`), `figures/rating_dist.png` |
+| 그림 2 (hyperparameter 선택) | `results/summary.json` (`tuning`), `figures/tuning.png` |
+| 표 2, 그림 3 (test 성능) | `results/metrics.csv`, `figures/metrics.png` |
+| 표 3, 그림 4 (활동량별 성능) | `results/by_activity.csv`, `figures/by_activity.png` |
+| 표 4 (사례 분석) | `results/example_user.txt` |
+
+## Preprocessing
+- user/item id를 0부터 시작하는 index로 변환. 평점 4 이상 = 선호(relevant).
+- 사용자별로 평점 20%를 test, 나머지 train의 20%를 validation으로 분리 (`split()`).
+- train 평점으로 943×1682 사용자-영화 행렬 구성 (`matrix()`). 결측 평점 행 없음.
+
+## Algorithms (`run_experiment.py`)
+- `popularity()`: baseline, train에서 4점 이상 받은 횟수 순.
+- `item_cf()`: 영화 열 벡터 cosine similarity, score(u,i) = Σ_j r_uj · sim(j,i).
+- `kmeans_rec()`: L2 정규화한 사용자 평점 벡터로 k-means, 같은 군집에서 4점 이상 받은 횟수 순. k ∈ {5,10,20,30,50} 중 validation으로 선택 (k=10).
+- `apriori_rec()`: 사용자별 선호 영화 basket에 Apriori (max_len=2), 규칙 A→B의 confidence 합으로 점수. min_support ∈ {0.05,0.08,0.10,0.15,0.20} 중 validation으로 선택 (0.05). 규칙으로 10편을 못 채우면 인기순으로 보충.
+
+## Evaluation (`evaluate()`)
+- 사용자가 train에서 평가한 영화는 추천 후보에서 제외하고 Top-10 추천.
+- Precision@10, Recall@10, NDCG@10 (사용자별 평균), catalog coverage, 사용자 활동량별 Precision@10.
+- Hyperparameter는 validation에서만 선택하고, test set은 최종 평가에 한 번만 사용.
 
 ## Main results (test set)
 | Method | Precision@10 | Recall@10 | NDCG@10 | Coverage |
